@@ -23,7 +23,7 @@ class UpgradeConfig:
             tag_name = config_data['tag-name']
             asset_configs = []
             for asset_data in config_data['asset-configs']:
-                file_name = asset_data.get('file-name', None)
+                file_name = asset_data.get('file-name')
                 copy_list = []
                 for from_path, to_path in asset_data['copy-list'].items():
                     if to_path is None:
