@@ -29,7 +29,7 @@ def upgrade_ark_pixel() -> None:
             sha = source_name
             version = sha
         case _:
-            raise Exception(f"Unknown source type: '{source_type}'")
+            raise Exception(f'Unknown source type: {source_type!r}')
 
     version_info = {
         'sha': sha,
@@ -48,7 +48,7 @@ def upgrade_fonts(upgrade_config: UpgradeConfig) -> None:
         tag_name = github_api.get_releases_latest_tag_name(upgrade_config.repository_name)
     else:
         tag_name = upgrade_config.tag_name
-    logger.info("'{}' tag: '{}'", upgrade_config.repository_name, tag_name)
+    logger.info('{!r} tag: {!r}', upgrade_config.repository_name, tag_name)
     version = tag_name.removeprefix('v')
 
     fonts_dir = paths.FONTS_DIR.joinpath(upgrade_config.name)
@@ -57,7 +57,7 @@ def upgrade_fonts(upgrade_config: UpgradeConfig) -> None:
         version_info = json.loads(version_file_path.read_bytes())
         if version == version_info['version']:
             return
-    logger.info("Need upgrade fonts: '{}'", upgrade_config.name)
+    logger.info('Need upgrade fonts: {!r}', upgrade_config.name)
 
     repository_url = f'https://github.com/{upgrade_config.repository_name}'
     downloads_dir = paths.DOWNLOADS_DIR.joinpath(upgrade_config.repository_name, tag_name)
@@ -76,7 +76,7 @@ def upgrade_fonts(upgrade_config: UpgradeConfig) -> None:
             asset_url = f'{repository_url}/releases/download/{tag_name}/{asset_file_name}'
         asset_file_path = downloads_dir.joinpath(asset_file_name)
         if not asset_file_path.exists():
-            logger.info("Start download: '{}'", asset_url)
+            logger.info('Start download: {!r}', asset_url)
             download_util.download_file(asset_url, asset_file_path)
         else:
             logger.info('Already downloaded: {!r}', str(asset_file_path))

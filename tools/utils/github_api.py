@@ -18,7 +18,7 @@ def get_tag_sha(repository_name: str, tag_name: str) -> str:
     for tag_info in tag_infos:
         if tag_info['name'] == tag_name:
             return tag_info['commit']['sha']
-    raise Exception(f"Tag info not found: '{tag_name}'")
+    raise Exception(f'Tag info not found: {tag_name!r}')
 
 
 def get_branch_latest_commit_sha(repository_name: str, branch_name: str) -> str:

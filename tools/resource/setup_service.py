@@ -26,7 +26,7 @@ def setup_ark_pixel() -> None:
     source_file_path = downloads_dir.joinpath(f'{sha}.zip')
     if not source_file_path.exists():
         asset_url = version_info['asset_url']
-        logger.info("Start download: '{}'", asset_url)
+        logger.info('Start download: {!r}', asset_url)
         downloads_dir.mkdir(parents=True, exist_ok=True)
         download_util.download_file(asset_url, source_file_path)
     else:
@@ -46,4 +46,4 @@ def setup_ark_pixel() -> None:
     if source_unzip_dir.exists():
         shutil.rmtree(source_unzip_dir)
     cache_version_file_path.write_text(f'{json.dumps(version_info, indent=2, ensure_ascii=False)}\n', 'utf-8')
-    logger.info("Setup glyphs: '{}'", sha)
+    logger.info('Setup glyphs: {!r}', sha)
